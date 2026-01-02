@@ -1538,7 +1538,7 @@ USER_PERMISSIONS = PersistentConfig(
 ENABLE_FOLDERS = PersistentConfig(
     "ENABLE_FOLDERS",
     "folders.enable",
-    os.environ.get("ENABLE_FOLDERS", "True").lower() == "true",
+    os.environ.get("ENABLE_FOLDERS", "False").lower() == "true",
 )
 
 ENABLE_CHANNELS = PersistentConfig(
@@ -1550,7 +1550,7 @@ ENABLE_CHANNELS = PersistentConfig(
 ENABLE_NOTES = PersistentConfig(
     "ENABLE_NOTES",
     "notes.enable",
-    os.environ.get("ENABLE_NOTES", "True").lower() == "true",
+    os.environ.get("ENABLE_NOTES", "False").lower() == "true",
 )
 
 ENABLE_EVALUATION_ARENA_MODELS = PersistentConfig(
@@ -1581,13 +1581,13 @@ WEBHOOK_URL = PersistentConfig(
 ENABLE_ADMIN_EXPORT = os.environ.get("ENABLE_ADMIN_EXPORT", "True").lower() == "true"
 
 ENABLE_ADMIN_WORKSPACE_CONTENT_ACCESS = (
-    os.environ.get("ENABLE_ADMIN_WORKSPACE_CONTENT_ACCESS", "True").lower() == "true"
+    os.environ.get("ENABLE_ADMIN_WORKSPACE_CONTENT_ACCESS", "False").lower() == "true"
 )
 
 BYPASS_ADMIN_ACCESS_CONTROL = (
     os.environ.get(
         "BYPASS_ADMIN_ACCESS_CONTROL",
-        os.environ.get("ENABLE_ADMIN_WORKSPACE_CONTENT_ACCESS", "True"),
+        os.environ.get("ENABLE_ADMIN_WORKSPACE_CONTENT_ACCESS", "False"),
     ).lower()
     == "true"
 )
